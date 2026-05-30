@@ -1,0 +1,1 @@
+// Noise overlay component

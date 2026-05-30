@@ -1,0 +1,125 @@
+/* App styles */
+
+/* Remove default body margins */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Main content scrolling */
+main {
+  position: relative;
+  width: 100%;
+}
+
+/* Section animations */
+section {
+  position: relative;
+  width: 100%;
+}
+
+/* Smooth enter animations for sections */
+@media (prefers-reduced-motion: no-preference) {
+  section {
+    animation: fadeIn 0.8s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive text sizes for mobile */
+@media (max-width: 640px) {
+  /* Reduce heading sizes on mobile */
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+  }
+}
+
+/* Print styles */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none;
+  }
+}
+
+/* Ensure sections are full height on mobile */
+@media (max-width: 768px) {
+  section {
+    min-height: auto;
+    padding: var(--space-12) var(--space-4);
+  }
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface-2) 50%, var(--color-surface) 100%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.hero-content {
+  max-width: 900px;
+}
+
+.hero-name {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: clamp(4rem, 8vw, 8rem);
+  line-height: 0.95;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.hero-description {
+  max-width: 650px;
+  font-size: 20px;
+  line-height: 1.8;
+  color: #999;
+  margin-bottom: 40px;
+}
+
+.hero-button {
+  display: inline-block;
+  padding: 16px 32px;
+  border: 1px solid #333;
+  color: white;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.hero-button:hover {
+  border-color: white;
+  transform: translateY(-3px);
+}
